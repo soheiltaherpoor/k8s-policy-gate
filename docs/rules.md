@@ -26,7 +26,7 @@ Built-in defaults are switched off; only these run.
 | `mismatching-selector` | A workload whose selector does not match its own pod template labels. |
 | `no-read-only-root-fs` | A container with a writable root filesystem. |
 | `duplicate-env-var` | The same environment variable set twice in one container. |
-| `env-var-secret` | A secret-looking variable name (such as `DB_PASSWORD`) with a literal value instead of `secretKeyRef`. |
+| `env-var-secret` | A variable whose name contains `secret` (such as `API_SECRET`) set to a literal value instead of `secretKeyRef`. Matches on the name only; `DB_PASSWORD` is not caught. |
 | `readiness-port` | A readiness probe that names a port the container does not declare. |
 
 Probe-presence checks are deliberately left out: whether a Job or a sidecar needs a probe depends on the workload, and a gate that cries wolf gets switched off.
