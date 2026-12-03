@@ -1,0 +1,46 @@
+# expect: none
+# A documented exemption.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-agent
+  labels:
+    app: node-agent
+  annotations:
+    policy-gate/exempt: "no-host-namespaces,no-hostpath"
+    policy-gate/reason: "reads the host /proc and /sys for metrics"
+spec:
+  selector:
+    matchLabels:
+      app: node-agent
+  template:
+    metadata:
+      labels:
+        app: node-agent
+    spec:
+      hostNetwork: true
+      volumes:
+        - name: proc
+          hostPath:
+            path: /proc
+      containers:
+        - name: node-agent
+          image: registry.example.com/team/web:1.4.2
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true

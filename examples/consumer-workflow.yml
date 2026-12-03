@@ -1,0 +1,27 @@
+# Copy into .github/workflows/ of a repository that holds Kubernetes manifests.
+# It checks out this gate next to your code and runs it on the manifests under deploy/.
+name: manifests
+
+on:
+  pull_request:
+    paths: ["deploy/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          repository: soheiltaherpoor/k8s-policy-gate
+          ref: v0.1.0
+          path: .gate
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: bash .gate/scripts/install-tools.sh
+      # Render kustomize or Helm output to files first if you use them, then point at the result.
+      - run: python .gate/tools/gate.py check deploy/ --exclude "kustomization.yaml"

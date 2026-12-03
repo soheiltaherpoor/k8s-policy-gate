@@ -1,0 +1,12 @@
+# kube-linter covers what the Rego policies do not: how objects relate to each other.
+# Built-in defaults are switched off so the set of checks is exactly this list, and every
+# one of them has a fixture in fixtures/fail/lint (tools/gate.py fixtures enforces that).
+checks:
+  doNotAutoAddDefaults: true
+  include:
+    - dangling-service
+    - mismatching-selector
+    - no-read-only-root-fs
+    - duplicate-env-var
+    - env-var-secret
+    - readiness-port
